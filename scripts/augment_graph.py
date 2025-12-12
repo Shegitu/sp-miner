@@ -1,12 +1,10 @@
 import pickle
 import random
 
-# Load original dataset
 p = "../data/facebook_spminer.pkl"
 with open(p, "rb") as f:
     graph = pickle.load(f)
 
-# Simple augmentation: add random edges
 def augment_graph(graph, n_edges=5):
     nodes = graph["nodes"]
     edges = set(tuple(sorted(e)) for e in graph["edges"])
@@ -21,7 +19,6 @@ def augment_graph(graph, n_edges=5):
 
 graph_aug = augment_graph(graph)
 
-# Save augmented graph
 with open("../data/facebook_augmented.pkl", "wb") as f:
     pickle.dump(graph_aug, f)
 print("Graph augmented and saved.")

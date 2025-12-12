@@ -8,9 +8,6 @@ class ImprovedSPMiner:
         self.top_k = top_k
         self.max_subgraph_size = max_subgraph_size
 
-    # ----------------------------------------
-    # Candidate filtering (degree-based)
-    # ----------------------------------------
     def filter_candidates(self, G):
         print("Filtering candidate nodes...")
         degrees = dict(G.degree())
@@ -19,9 +16,6 @@ class ImprovedSPMiner:
         print(f"Candidates remaining: {len(candidates)}")
         return candidates
 
-    # ----------------------------------------
-    # Mining motifs with hashing
-    # ----------------------------------------
     def mine(self, G):
         candidates = self.filter_candidates(G)
         motifs = set()  # using set of hashes to avoid duplicates
@@ -47,5 +41,4 @@ class ImprovedSPMiner:
                 if len(motifs) >= self.top_k:
                     break
 
-        # Convert set → list for saving
         return list(motifs)
